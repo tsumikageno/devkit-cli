@@ -49,12 +49,16 @@ async function readProjectPackage(cwd) {
 }
 
 async function detectPackageManager(cwd, packageJson) {
-  const declared = typeof packageJson?.packageManager === 'string'
-    ? packageJson.packageManager.split('@')[0]
-    : null;
+  const declaredValue = typeof packageJson?.packageManager === 'string'
+    ? packageJson.packageManager.trim()
+    : '';
+  const declared = declaredValue ? declaredValue.split('@')[0] : null;
 
-  if (PACKAGE_MANAGERS.includes(declared)) {
-    return { name: declared, reason: 'package.json packageManager field' };
+  if (declared) {
+    if (PACKAGE_MANAGERS.includes(declared)) {
+      return { name: declared, reason: 'package.json packageManager field' };
+    }
+    return { name: 'auto', reason: 'unsupported packageManager field' };
   }
 
   const found = [];
