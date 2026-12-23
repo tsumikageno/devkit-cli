@@ -90,7 +90,7 @@ Checks run locally on your machine. They do not consume GitHub Actions minutes o
 
 ## Status
 
-Early development. Local verification is the first implemented workflow; Git automation and GitHub integrations will follow.
+Early development. Project initialization and local verification are available; Git automation and GitHub integrations will follow.
 
 ## License
 
