@@ -1,3 +1,5 @@
+import { runVerify } from './commands/verify.js';
+
 const VERSION = '0.1.0';
 
 const COMMANDS = [
@@ -23,27 +25,62 @@ function printHelp() {
   console.log('AI is optional; core functionality is designed to work without it.');
 }
 
-export function runCli(args = []) {
-  const [command] = args;
+function printVerifyHelp() {
+  console.log('Usage: devkit verify [--json] [--sequential]');
+  console.log('');
+  console.log('Run checks from devkit.config.mjs on this machine.');
+  console.log('  --json        Print machine-readable JSON');
+  console.log('  --sequential  Run checks one at a time');
+}
+
+export async function runCli(args = []) {
+  const [command, ...options] = args;
 
   if (!command || command === 'help' || command === '--help' || command === '-h') {
     printHelp();
-    return;
+    return 0;
   }
 
   if (command === 'version' || command === '--version' || command === '-v') {
     console.log(`devkit ${VERSION}`);
-    return;
+    return 0;
+  }
+
+  if (command === 'verify') {
+    if (options.includes('--help') || options.includes('-h')) {
+      printVerifyHelp();
+      return 0;
+    }
+
+    const unknownOptions = options.filter((option) => !['--json', '--sequential'].includes(option));
+    if (unknownOptions.length) {
+      console.error(`Unknown verify option(s): ${unknownOptions.join(', ')}`);
+      printVerifyHelp();
+      return 2;
+    }
+
+    try {
+      return await runVerify({
+        json: options.includes('--json'),
+        sequential: options.includes('--sequential'),
+      });
+    } catch (error) {
+      if (options.includes('--json')) {
+        process.stdout.write(`${JSON.stringify({ error: error.message })}\n`);
+      } else {
+        console.error(`devkit verify: ${error.message}`);
+      }
+      return 1;
+    }
   }
 
   const knownCommand = COMMANDS.find(([name]) => name === command);
   if (knownCommand) {
     console.error(`The '${command}' command is planned but not implemented yet.`);
-    process.exitCode = 1;
-    return;
+    return 1;
   }
 
   console.error(`Unknown command: ${command}`);
   console.error('Run devkit --help to see available commands.');
-  process.exitCode = 1;
+  return 2;
 }
