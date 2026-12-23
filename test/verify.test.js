@@ -16,14 +16,14 @@ async function withProject(config, callback) {
 }
 
 test('runs configured checks and returns success when all pass', async () => {
-  await withProject(`export default { checks: [{ name: 'Node', command: '${process.execPath} -e "process.exit(0)"' }] };`, async (cwd) => {
+  await withProject(`export default { checks: [{ name: 'Node', command: 'node -e "process.exit(0)"' }] };`, async (cwd) => {
     const result = await runVerify({ cwd, json: true });
     assert.equal(result, 0);
   });
 });
 
 test('returns failure when a check exits unsuccessfully', async () => {
-  await withProject(`export default { checks: [{ name: 'Failing check', command: '${process.execPath} -e "process.exit(2)"' }] };`, async (cwd) => {
+  await withProject(`export default { checks: [{ name: 'Failing check', command: 'node -e "process.exit(2)"' }] };`, async (cwd) => {
     const result = await runVerify({ cwd, json: true });
     assert.equal(result, 1);
   });
