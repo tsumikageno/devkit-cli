@@ -84,6 +84,7 @@ function detectChecks(packageJson, packageManager) {
   const checks = [];
 
   for (const group of SCRIPT_GROUPS) {
+    if (group.name === 'Project checks' && checks.length > 0) continue;
     const script = group.scripts.find((name) => typeof scripts[name] === 'string' && scripts[name].trim());
     if (!script) continue;
 
