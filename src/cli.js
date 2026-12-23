@@ -1,12 +1,13 @@
 import { runInit } from './commands/init.js';
 import { runVerify } from './commands/verify.js';
+import { runStart } from './commands/start.js';
 
 const VERSION = '0.1.0';
 
 const COMMANDS = [
   ['init', 'Create a project-level DevKit configuration'],
   ['verify', 'Run configured local quality checks'],
-  ['start', 'Sync the base branch and create a feature branch'],
+  ['start', 'Show a project briefing and offer task-branch setup'],
   ['commit', 'Suggest and confirm a commit message'],
   ['pr', 'Push a branch and open a pull request'],
   ['sync', 'Safely synchronize the local base branch'],
@@ -32,6 +33,14 @@ function printInitHelp() {
   console.log('Create devkit.config.mjs in the current project directory.');
   console.log('Common package scripts are detected when the package manager is clear.');
   console.log('  --dry-run  Preview the generated config without writing a file');
+}
+
+function printStartHelp() {
+  console.log('Usage: devkit start [--json]');
+  console.log('');
+  console.log('Inspect the current project, Git state, and associated pull request.');
+  console.log('In an interactive terminal, optionally create a task branch.');
+  console.log('  --json  Print the briefing as machine-readable JSON (no prompts)');
 }
 
 function printVerifyHelp() {
@@ -72,6 +81,27 @@ export async function runCli(args = []) {
       return await runInit({ dryRun: options.includes('--dry-run') });
     } catch (error) {
       console.error(`devkit init: ${error.message}`);
+      return 1;
+    }
+  }
+
+  if (command === 'start') {
+    if (options.includes('--help') || options.includes('-h')) {
+      printStartHelp();
+      return 0;
+    }
+
+    const unknownOptions = options.filter((option) => option !== '--json');
+    if (unknownOptions.length) {
+      console.error(`Unknown start option(s): ${unknownOptions.join(', ')}`);
+      printStartHelp();
+      return 2;
+    }
+
+    try {
+      return await runStart({ json: options.includes('--json') });
+    } catch (error) {
+      console.error(`devkit start: ${error.message}`);
       return 1;
     }
   }
