@@ -2,6 +2,7 @@ import { runInit } from './commands/init.js';
 import { runVerify } from './commands/verify.js';
 import { runStart } from './commands/start.js';
 import { runCommit } from './commands/commit.js';
+import { runPr } from './commands/pr.js';
 
 const VERSION = '0.1.0';
 
@@ -57,6 +58,14 @@ function printCommitHelp() {
   console.log('');
   console.log('Review changed files, choose what to stage, and create a conventional commit.');
   console.log('The command is interactive and always asks before creating the commit.');
+}
+
+function printPrHelp() {
+  console.log('Usage: devkit pr');
+  console.log('');
+  console.log('Inspect the current branch, prepare a pull request from a built-in template,');
+  console.log('and ask before pushing or creating anything on GitHub.');
+  console.log('GitHub CLI (gh) is optional; without it, DevKit prepares a manual workflow.');
 }
 
 export async function runCli(args = []) {
@@ -156,6 +165,24 @@ export async function runCli(args = []) {
       return await runCommit();
     } catch (error) {
       console.error(`devkit commit: ${error.message}`);
+      return 1;
+    }
+  }
+
+  if (command === 'pr') {
+    if (options.includes('--help') || options.includes('-h')) {
+      printPrHelp();
+      return 0;
+    }
+    if (options.length) {
+      console.error(`Unknown pr option(s): ${options.join(', ')}`);
+      printPrHelp();
+      return 2;
+    }
+    try {
+      return await runPr();
+    } catch (error) {
+      console.error(`devkit pr: ${error.message}`);
       return 1;
     }
   }
