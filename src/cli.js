@@ -11,7 +11,7 @@ const COMMANDS = [
   ['verify', 'Run configured local quality checks'],
   ['start', 'Show a project briefing and offer task-branch setup'],
   ['commit', 'Review changes and create a conventional commit'],
-  ['pr', 'Push a branch and open a pull request'],
+  ['pr', 'Prepare and submit a pull request after confirmation'],
   ['sync', 'Safely synchronize the local base branch'],
 ];
 
