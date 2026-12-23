@@ -20,7 +20,7 @@ A lightweight, portable command-line toolkit for everyday development workflows.
 | `devkit verify` | Available | Run configured local quality checks |
 | `devkit start` | Available | Show a project briefing, Git status, and optional PR awareness; offer task-branch creation |
 | `devkit commit` | Available | Review changes, choose files to stage, and create a conventional commit |
-| `devkit pr` | Planned | Push a feature branch and open a pull request |
+| `devkit pr` | Available | Inspect a branch, prepare a templated PR, and submit it after confirmation |
 | `devkit sync` | Planned | Safely update the local base branch after a merge |
 
 ## Documentation
@@ -75,6 +75,24 @@ DevKit displays the current branch and changed files, then lets you stage all ch
 
 The command asks for explicit confirmation before committing. Cancelling after staging leaves those changes staged; it does not discard them. Unstaged changes remain in the working tree. It does not push or create a pull request. The command currently requires an interactive terminal.
 
+## Guided pull requests
+
+Run this from a committed task branch:
+
+```sh
+devkit pr
+```
+
+DevKit checks the current branch, working tree, origin remote, base branch, and commits ahead of the base. It refuses to create a PR from the base branch or push uncommitted changes. The base branch comes from `baseBranch` in `devkit.config.mjs`, defaulting to `main`.
+
+Choose a built-in template for a feature, bug fix, maintenance/refactor, or documentation change. DevKit suggests a title from the latest commit and lets you keep or replace the template description. You choose whether the PR should be a draft.
+
+If GitHub CLI (`gh`) is installed and authenticated, DevKit checks for an existing PR. Existing PRs are displayed rather than duplicated; you can optionally inspect checks or open the PR in your browser. If no PR exists, DevKit asks before pushing the branch and creating the PR.
+
+Without GitHub CLI or authentication, the local workflow still prepares the title and description. You can optionally let DevKit push with Git, then open the GitHub compare page and create the PR manually. GitHub authentication is not required for the rest of DevKit.
+
+DevKit never pushes without confirmation, never creates a PR without confirmation, and never merges a PR. The command currently requires an interactive terminal.
+
 ## Local verification
 
 You can also create a config manually from [templates/devkit.config.example.mjs](templates/devkit.config.example.mjs).
@@ -120,7 +138,7 @@ Checks run locally on your machine. They do not consume GitHub Actions minutes o
 
 ## Status
 
-Early development. Project initialization, local verification, project briefing, and guided commits are available. More guided Git workflows will follow.
+Early development. Project initialization, local verification, project briefing, guided commits, and guided pull requests are available. Safe branch synchronization is planned.
 
 ## License
 
