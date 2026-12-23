@@ -2,4 +2,5 @@
 
 import { runCli } from '../src/cli.js';
 
-runCli(process.argv.slice(2));
+const exitCode = await runCli(process.argv.slice(2));
+if (Number.isInteger(exitCode)) process.exitCode = exitCode;
