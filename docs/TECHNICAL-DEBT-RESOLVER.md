@@ -59,7 +59,38 @@ Examples:
 
 When a relationship cannot be resolved, report that uncertainty rather than inventing a connection.
 
-### 3. Explain
+### 3. Understand maintainable project structure
+
+Refactoring a large, unfamiliar file is difficult because the developer first needs to understand what that file owns and how its parts depend on one another. The resolver must teach and support that understanding before suggesting extraction or asking an AI tool to rewrite anything.
+
+A common maintainability problem is mixing unrelated responsibilities in one component or file. For example, a component may contain:
+
+- UI rendering and interaction.
+- Large blocks of labels, descriptions, messages, and other copy.
+- Static datasets or structured content.
+- Shared constants and identifiers.
+- Configuration values.
+- Reusable business logic that belongs elsewhere.
+
+Depending on the project, some of these responsibilities may be easier to maintain in separate modules such as `copy.ts`, `constants.ts`, `data.ts`, `config.ts`, or utility modules. Static HTML templates may also benefit from separating content from presentation when that makes the structure clearer.
+
+These filenames are examples, not universal rules. A feature-oriented structure may be more appropriate than putting every shared item into global folders. Small projects should not be forced into abstractions they do not need, and splitting a file into many smaller files does not automatically make the project maintainable.
+
+Before recommending a refactor, the resolver should:
+
+1. Explain what the large file currently does.
+2. Identify its responsibilities and the boundaries between them.
+3. Trace imports, exports, shared state, event handlers, and other dependencies.
+4. Detect repeated content, constants, configuration, or logic where evidence supports it.
+5. Propose a destination structure and explain why each part belongs there.
+6. Describe likely risks and a small extraction order.
+7. Verify each approved step before moving to the next.
+
+File length is a useful warning signal, not a quality verdict. A file approaching thousands of lines may be difficult to navigate, review, and safely change, but there is no magic line-count threshold that proves a file is bad. Responsibility, coupling, complexity, duplication, and reviewability matter more than the number alone.
+
+The resolver should never recommend blindly splitting a large file just to reduce its line count. It should help the developer understand the structure first, so any refactor has a clear purpose. This is especially important when AI assistance is involved: developers should not have to spam prompts at an AI coding tool and hope it discovers the architecture correctly. DevKit should help them form a grounded plan before delegating implementation.
+
+### 4. Explain
 
 Every finding should use plain language and include:
 
@@ -71,7 +102,7 @@ Every finding should use plain language and include:
 
 Do not treat unfamiliar code, unusual naming, or personal style preferences as technical debt by themselves.
 
-### 4. Prioritize
+### 5. Prioritize
 
 Group findings by practical impact, not by how easy they are to criticize.
 
@@ -85,7 +116,7 @@ Suggested categories:
 
 A finding should not be marked as a defect merely because an automated tool cannot understand it.
 
-### 5. Plan
+### 6. Plan
 
 Recommend small, reviewable tasks with clear boundaries.
 
@@ -100,7 +131,7 @@ Each proposed task should state:
 
 Prefer one meaningful improvement at a time over a large automated rewrite.
 
-### 6. Apply only with permission
+### 7. Apply only with permission
 
 The first version of this capability should be an audit and planning experience.
 
@@ -113,7 +144,7 @@ If future versions can edit files, they must:
 - Keep changes small enough to review and revert.
 - Never commit, push, deploy, or merge without explicit user approval.
 
-### 7. Verify
+### 8. Verify
 
 After an approved change, run the project's configured checks where possible.
 
