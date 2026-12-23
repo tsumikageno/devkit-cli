@@ -3,6 +3,7 @@ import { runVerify } from './commands/verify.js';
 import { runStart } from './commands/start.js';
 import { runCommit } from './commands/commit.js';
 import { runPr } from './commands/pr.js';
+import { runSync } from './commands/sync.js';
 
 const VERSION = '0.1.0';
 
@@ -68,6 +69,14 @@ function printPrHelp() {
   console.log('GitHub CLI (gh) is optional; without it, DevKit prepares a manual workflow.');
 }
 
+function printSyncHelp() {
+  console.log('Usage: devkit sync');
+  console.log('');
+  console.log('Fetch origin and safely update the configured local base branch.');
+  console.log('Requires a clean working tree and uses fast-forward-only updates.');
+  console.log('Keeps your task branches; it never deletes branches or discards commits.');
+}
+
 export async function runCli(args = []) {
   const [command, ...options] = args;
 
@@ -86,14 +95,12 @@ export async function runCli(args = []) {
       printInitHelp();
       return 0;
     }
-
     const unknownOptions = options.filter((option) => option !== '--dry-run');
     if (unknownOptions.length) {
       console.error(`Unknown init option(s): ${unknownOptions.join(', ')}`);
       printInitHelp();
       return 2;
     }
-
     try {
       return await runInit({ dryRun: options.includes('--dry-run') });
     } catch (error) {
@@ -107,14 +114,12 @@ export async function runCli(args = []) {
       printStartHelp();
       return 0;
     }
-
     const unknownOptions = options.filter((option) => option !== '--json');
     if (unknownOptions.length) {
       console.error(`Unknown start option(s): ${unknownOptions.join(', ')}`);
       printStartHelp();
       return 2;
     }
-
     try {
       return await runStart({ json: options.includes('--json') });
     } catch (error) {
@@ -128,14 +133,12 @@ export async function runCli(args = []) {
       printVerifyHelp();
       return 0;
     }
-
     const unknownOptions = options.filter((option) => !['--json', '--sequential'].includes(option));
     if (unknownOptions.length) {
       console.error(`Unknown verify option(s): ${unknownOptions.join(', ')}`);
       printVerifyHelp();
       return 2;
     }
-
     try {
       return await runVerify({
         json: options.includes('--json'),
@@ -183,6 +186,24 @@ export async function runCli(args = []) {
       return await runPr();
     } catch (error) {
       console.error(`devkit pr: ${error.message}`);
+      return 1;
+    }
+  }
+
+  if (command === 'sync') {
+    if (options.includes('--help') || options.includes('-h')) {
+      printSyncHelp();
+      return 0;
+    }
+    if (options.length) {
+      console.error(`Unknown sync option(s): ${options.join(', ')}`);
+      printSyncHelp();
+      return 2;
+    }
+    try {
+      return await runSync();
+    } catch (error) {
+      console.error(`devkit sync: ${error.message}`);
       return 1;
     }
   }
