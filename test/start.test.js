@@ -102,7 +102,7 @@ test('creates a task branch only after explicit confirmation', async () => {
       stderr: { write: (chunk) => { errors.push(String(chunk)); } },
     });
 
-    stdin.end('1\nadd settings panel\ny\n');
+    setTimeout(() => stdin.end('1\nadd settings panel\ny\n'), 50);
     await run;
 
     const branch = await execFileAsync('git', ['branch', '--show-current'], { cwd });
@@ -125,7 +125,7 @@ test('cancel leaves the current branch unchanged', async () => {
       stderr: { write: () => {} },
     });
 
-    stdin.end('6\n');
+    setTimeout(() => stdin.end('6\n'), 50);
     await run;
 
     const branch = await execFileAsync('git', ['branch', '--show-current'], { cwd });
