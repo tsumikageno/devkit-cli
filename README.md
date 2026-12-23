@@ -18,7 +18,7 @@ A lightweight, portable command-line toolkit for everyday development workflows.
 | --- | --- | --- |
 | `devkit init` | Available | Create an editable DevKit configuration from the current project |
 | `devkit verify` | Available | Run configured local quality checks |
-| `devkit start` | Planned | Synchronize the base branch and create a feature branch |
+| `devkit start` | Available | Show a project briefing, Git status, and optional PR awareness; offer task-branch creation |
 | `devkit commit` | Planned | Suggest and confirm a conventional commit message |
 | `devkit pr` | Planned | Push a feature branch and open a pull request |
 | `devkit sync` | Planned | Safely update the local base branch after a merge |
@@ -44,6 +44,24 @@ devkit init --dry-run
 ```
 
 If `devkit.config.mjs` already exists, init leaves it untouched. It never overwrites your settings.
+
+## Project briefing
+
+Run this from a project folder:
+
+```sh
+devkit start
+```
+
+DevKit summarizes the project name, package manager, common framework clues, available package scripts, current Git branch, working-tree changes, and upstream sync status. In an interactive terminal, it can also guide you through creating a task branch (feature, bug fix, maintenance, documentation, or a custom name). It validates the branch name, checks for an existing local branch, and asks before creating and switching to it. Existing uncommitted changes are not discarded.
+
+If GitHub CLI (`gh`) is installed and authenticated, DevKit also tries to read the pull request associated with the current branch. Without it, the local briefing still works; the PR status is clearly marked unavailable. DevKit does not install tools, sync branches, push, or start your development server.
+
+Use `--json` for a machine-readable, non-interactive report:
+
+```sh
+devkit start --json
+```
 
 ## Local verification
 
@@ -90,7 +108,7 @@ Checks run locally on your machine. They do not consume GitHub Actions minutes o
 
 ## Status
 
-Early development. Project initialization and local verification are available; Git automation and GitHub integrations will follow.
+Early development. Project initialization, local verification, and the read-only project briefing are available. More guided Git workflows will follow.
 
 ## License
 

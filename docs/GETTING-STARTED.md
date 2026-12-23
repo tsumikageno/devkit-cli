@@ -4,7 +4,7 @@ This guide is for people who are new to DevKit, new to command-line tools, or re
 
 ## What is DevKit?
 
-DevKit is a command-line toolkit for repeatable development workflows. Its first available workflows are project initialization and local verification. Initialization creates an editable configuration; verification runs the checks you configure and reports which ones pass or fail.
+DevKit is a command-line toolkit for repeatable development workflows. Its available workflows include project initialization, local verification, and a project briefing. Initialization creates an editable configuration; verification runs the checks you configure and reports which ones pass or fail; the briefing summarizes your project and Git state.
 
 It does not write your application for you. It helps you check and manage the work you do, whether that work came from you, a teammate, or an AI coding tool.
 
@@ -79,3 +79,23 @@ DevKit is in early development. Check the command table in the root [README](../
 ## Keep learning
 
 You do not have to memorize every command. Look them up, ask questions, and learn the parts that matter to the task in front of you. The goal is steady progress and responsible habits, not pretending to know everything.
+
+## Get a project briefing
+
+From the root of a project, run:
+
+```sh
+devkit start
+```
+
+The briefing shows what DevKit can detect locally: project name, package manager, common framework clues, package scripts, current Git branch, uncommitted changes, and whether the local branch is ahead of or behind its upstream. If GitHub CLI (`gh`) is installed and authenticated, it also checks for a pull request associated with the current branch.
+
+In an interactive terminal, DevKit offers a small menu for creating a task branch. You can choose a feature, bug fix, maintenance task, documentation task, or enter a custom branch name. DevKit validates the name and asks for confirmation before switching branches. Choosing cancel leaves your branch unchanged.
+
+This command does not discard changes, synchronize branches, push commits, install dependencies, or launch the development server. Without GitHub CLI or network access, the local project briefing remains available and PR status is reported as unavailable.
+
+For scripts and other tools, use the non-interactive JSON report:
+
+```sh
+devkit start --json
+```
