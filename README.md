@@ -23,6 +23,10 @@ A lightweight, portable command-line toolkit for everyday development workflows.
 | `devkit pr` | Planned | Push a feature branch and open a pull request |
 | `devkit sync` | Planned | Safely update the local base branch after a merge |
 
+## Documentation
+
+The [DevKit Handbook](docs/README.md) explains the project's philosophy, getting started, safety, independence, and practical troubleshooting. It is Markdown-first and readable directly on GitHub.
+
 ## Local verification
 
 Create a `devkit.config.mjs` file in your project root. Start from the example at [templates/devkit.config.example.mjs](templates/devkit.config.example.mjs).
