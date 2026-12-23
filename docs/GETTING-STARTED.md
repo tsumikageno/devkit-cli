@@ -4,7 +4,7 @@ This guide is for people who are new to DevKit, new to command-line tools, or re
 
 ## What is DevKit?
 
-DevKit is a command-line toolkit for repeatable development workflows. Its first available workflows are project initialization and local verification. Initialization creates an editable configuration; verification runs the checks you configure and reports which ones pass or fail.
+DevKit is a command-line toolkit for repeatable development workflows. Its available workflows include project initialization, local verification, and a project briefing. Initialization creates an editable configuration; verification runs the checks you configure and reports which ones pass or fail; the briefing summarizes your project and Git state.
 
 It does not write your application for you. It helps you check and manage the work you do, whether that work came from you, a teammate, or an AI coding tool.
 
