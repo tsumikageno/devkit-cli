@@ -261,22 +261,6 @@ export async function runPr({
     stderr.write(`You are on the base branch (${base}). Switch to a task branch before creating a PR.\n`);
     return 1;
   }
-  if (!repository.clean) {
-    stdout.write('\nUncommitted changes detected:\n');
-    for (const item of repository.changed) stdout.write(`  ${item}\n`);
-    stderr.write('Commit or stash your changes before creating a PR. DevKit will not push uncommitted work.\n');
-    return 1;
-  }
-
-  const baseRef = `refs/remotes/origin/${base}`;
-  const remoteBase = await git(['show-ref', '--verify', '--quiet', baseRef], cwd, commandRunner);
-  const localBase = remoteBase.ok ? `origin/${base}` : base;
-  const ahead = await git(['rev-list', '--count', `${localBase}..HEAD`], cwd, commandRunner);
-  if (!ahead.ok || Number(ahead.stdout) < 1) {
-    stderr.write(`No commits ahead of ${localBase}. Make at least one commit before creating a PR.\n`);
-    return 1;
-  }
-  stdout.write(`  Commits ahead ${ahead.stdout}\n`);
 
   const compare = compareUrl(repository.remote, base, repository.branch);
   const ghVersion = await command('gh', ['--version'], cwd, commandRunner);
@@ -313,6 +297,23 @@ export async function runPr({
     }
   }
 
+  if (!repository.clean) {
+    stdout.write('\nUncommitted changes detected:\n');
+    for (const item of repository.changed) stdout.write(`  ${item}\n`);
+    stderr.write('Commit or stash your changes before creating a PR. DevKit will not push uncommitted work.\n');
+    return 1;
+  }
+
+  const baseRef = `refs/remotes/origin/${base}`;
+  const remoteBase = await git(['show-ref', '--verify', '--quiet', baseRef], cwd, commandRunner);
+  const localBase = remoteBase.ok ? `origin/${base}` : base;
+  const ahead = await git(['rev-list', '--count', `${localBase}..HEAD`], cwd, commandRunner);
+  if (!ahead.ok || Number(ahead.stdout) < 1) {
+    stderr.write(`No commits ahead of ${localBase}. Make at least one commit before creating a PR.\n`);
+    return 1;
+  }
+  stdout.write(`  Commits ahead ${ahead.stdout}\n`);
+
   const rl = createInterface({ input: stdin, output: stdout });
   try {
     const prepared = await preparePullRequest({ rl, cwd, base, stdout, stderr, runner: commandRunner });
@@ -323,6 +324,8 @@ export async function runPr({
     stdout.write(`  Base        ${prepared.base}\n`);
     stdout.write(`  Type        ${prepared.template}\n`);
     stdout.write(`  Draft       ${prepared.draft ? 'Yes' : 'No'}\n`);
+    stdout.write('\nPR DESCRIPTION\n');
+    stdout.write(`${prepared.body.trim()}\n`);
 
     if (ghAvailable) {
       const confirm = await ask(rl, 'Push this branch and create the PR? [y/N]: ');
