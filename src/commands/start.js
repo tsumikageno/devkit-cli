@@ -23,6 +23,7 @@ async function command(file, args, cwd) {
       cwd,
       windowsHide: true,
       maxBuffer: 1024 * 1024,
+      timeout: 5_000,
     });
     return { ok: true, stdout: result.stdout.trim(), stderr: result.stderr.trim() };
   } catch (error) {
@@ -220,6 +221,7 @@ function printReport(report, stdout) {
   } else if (report.git.error) {
     line('Repository', report.git.error);
   } else {
+    line('Repository root', report.git.root);
     line('Branch', report.git.branch);
     line('Working tree', report.git.clean ? 'Clean' : ` ${report.git.changedFiles} changed path(s)`);
     line('Upstream', report.git.upstream || 'Not configured');
