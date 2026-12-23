@@ -79,3 +79,23 @@ DevKit is in early development. Check the command table in the root [README](../
 ## Keep learning
 
 You do not have to memorize every command. Look them up, ask questions, and learn the parts that matter to the task in front of you. The goal is steady progress and responsible habits, not pretending to know everything.
+
+## Get a project briefing
+
+From the root of a project, run:
+
+```sh
+devkit start
+```
+
+The briefing shows what DevKit can detect locally: project name, package manager, common framework clues, package scripts, current Git branch, uncommitted changes, and whether the local branch is ahead of or behind its upstream. If GitHub CLI (`gh`) is installed and authenticated, it also checks for a pull request associated with the current branch.
+
+In an interactive terminal, DevKit offers a small menu for creating a task branch. You can choose a feature, bug fix, maintenance task, documentation task, or enter a custom branch name. DevKit validates the name and asks for confirmation before switching branches. Choosing cancel leaves your branch unchanged.
+
+This command does not discard changes, synchronize branches, push commits, install dependencies, or launch the development server. Without GitHub CLI or network access, the local project briefing remains available and PR status is reported as unavailable.
+
+For scripts and other tools, use the non-interactive JSON report:
+
+```sh
+devkit start --json
+```
