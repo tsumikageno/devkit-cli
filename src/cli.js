@@ -1,6 +1,7 @@
 import { runInit } from './commands/init.js';
 import { runVerify } from './commands/verify.js';
 import { runStart } from './commands/start.js';
+import { runCommit } from './commands/commit.js';
 
 const VERSION = '0.1.0';
 
@@ -8,7 +9,7 @@ const COMMANDS = [
   ['init', 'Create a project-level DevKit configuration'],
   ['verify', 'Run configured local quality checks'],
   ['start', 'Show a project briefing and offer task-branch setup'],
-  ['commit', 'Suggest and confirm a commit message'],
+  ['commit', 'Review changes and create a conventional commit'],
   ['pr', 'Push a branch and open a pull request'],
   ['sync', 'Safely synchronize the local base branch'],
 ];
@@ -49,6 +50,13 @@ function printVerifyHelp() {
   console.log('Run checks from devkit.config.mjs on this machine.');
   console.log('  --json        Print machine-readable JSON');
   console.log('  --sequential  Run checks one at a time');
+}
+
+function printCommitHelp() {
+  console.log('Usage: devkit commit');
+  console.log('');
+  console.log('Review changed files, choose what to stage, and create a conventional commit.');
+  console.log('The command is interactive and always asks before creating the commit.');
 }
 
 export async function runCli(args = []) {
@@ -130,6 +138,24 @@ export async function runCli(args = []) {
       } else {
         console.error(`devkit verify: ${error.message}`);
       }
+      return 1;
+    }
+  }
+
+  if (command === 'commit') {
+    if (options.includes('--help') || options.includes('-h')) {
+      printCommitHelp();
+      return 0;
+    }
+    if (options.length) {
+      console.error(`Unknown commit option(s): ${options.join(', ')}`);
+      printCommitHelp();
+      return 2;
+    }
+    try {
+      return await runCommit();
+    } catch (error) {
+      console.error(`devkit commit: ${error.message}`);
       return 1;
     }
   }
