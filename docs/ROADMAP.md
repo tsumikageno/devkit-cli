@@ -26,6 +26,18 @@ This roadmap describes possible documentation improvements. It is not a promise 
 - [ ] Run checks locally when hosted CI is unavailable.
 - [ ] Understand deployment options and their remaining dependencies.
 
+## Future product direction: Technical Debt Resolver
+
+- [ ] Read-only project inventory.
+- [ ] Configuration, path, import, and dependency tracing.
+- [ ] Evidence-based findings with confidence and severity.
+- [ ] Plain-language explanations and prioritized remediation plans.
+- [ ] Guided, permission-based fixes followed by configured verification.
+
+See [Technical Debt Resolver](./TECHNICAL-DEBT-RESOLVER.md) for the design direction, safety boundaries, and possible implementation phases.
+
+This capability should help developers understand the project they have, regardless of how it was created. It must not assume that AI-assisted code is inherently broken, mistake unfamiliar patterns for defects, or make destructive changes automatically. The first implementation should inspect and explain before it ever attempts to edit.
+
 ## Documentation automation, later
 
 Once the handbook has enough content to justify a dedicated site, consider a small GitHub Actions workflow to:
