@@ -43,9 +43,16 @@ async function readProject(cwd) {
     packageJson = JSON.parse(await fs.readFile(packagePath, 'utf8'));
   } catch (error) {
     if (error.code !== 'ENOENT') {
-      return { error: error instanceof SyntaxError
-        ? 'package.json contains invalid JSON.'
-        : `Could not read package.json: ${error.message}` };
+      return {
+        name: path.basename(cwd),
+        packageManager: 'Not inspected',
+        stack: ['Not inspected'],
+        scripts: [],
+        packageJsonFound: false,
+        error: error instanceof SyntaxError
+          ? 'package.json contains invalid JSON.'
+          : `Could not read package.json: ${error.message}`,
+      };
     }
   }
 
@@ -103,10 +110,13 @@ async function detectPackageManager(cwd, packageJson) {
     ['bun.lock', 'bun'],
     ['bun.lockb', 'bun'],
   ];
-
+  const found = [];
   for (const [filename, manager] of lockfiles) {
-    if (await fileExists(path.join(cwd, filename))) return manager;
+    if (await fileExists(path.join(cwd, filename))) found.push(manager);
   }
+  const unique = [...new Set(found)];
+  if (unique.length === 1) return unique[0];
+  if (unique.length > 1) return 'Ambiguous (multiple lockfiles)';
   return packageJson ? 'npm (default; no lockfile found)' : 'Not detected';
 }
 
@@ -197,6 +207,7 @@ function printReport(report, stdout) {
   stdout.write('\nDEVKIT — PROJECT BRIEFING\n');
   stdout.write('────────────────────────────────────────\n');
   line('Project', report.project.name);
+  if (report.project.error) line('Project note', report.project.error);
   line('Package manager', report.project.packageManager);
   line('Stack clues', report.project.stack.join(', '));
   line('Scripts', report.project.scripts.length
