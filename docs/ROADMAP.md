@@ -26,6 +26,20 @@ This roadmap describes possible documentation improvements. It is not a promise 
 - [ ] Run checks locally when hosted CI is unavailable.
 - [ ] Understand deployment options and their remaining dependencies.
 
+## Terminal installation and first-run experience
+
+Make DevKit straightforward to install and call from any project directory, without requiring users to clone the repository or understand its internals first.
+
+- [ ] Prepare package metadata, executable entry point, and release configuration for npm distribution.
+- [ ] Support a simple global installation flow (for example, `npm install -g devkit-cli`) and verify the `devkit` command works in a fresh terminal.
+- [ ] Document prerequisites, installation, PATH troubleshooting, updating, and uninstalling in plain language.
+- [ ] Provide a clear first-run path through `devkit --help` and the existing project commands.
+- [ ] Explain what each command inspects or changes, what success and failure look like, and what users can do next.
+- [ ] Keep the core installation and command workflows free of mandatory AI services, API keys, or paid subscriptions.
+- [ ] Publish only after the core commands have completed disposable-repository validation and release checks.
+
+The goal is one easy entry point in the terminal, with transparent behavior and no hidden setup. Installation should be simple, but users should still understand where DevKit operates and what a command will change.
+
 ## Future product direction: Technical Debt Resolver
 
 - [ ] Read-only project inventory.
