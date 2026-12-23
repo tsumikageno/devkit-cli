@@ -64,7 +64,7 @@ async function readProject(cwd) {
     stack.push('TypeScript config');
   }
 
-  const packageManager = detectPackageManager(cwd, packageJson);
+  const packageManager = await detectPackageManager(cwd, packageJson);
   const scripts = Object.entries(packageJson?.scripts || {})
     .filter(([, value]) => typeof value === 'string')
     .map(([name, commandText]) => ({ name, command: commandText }));
@@ -89,7 +89,7 @@ async function fileExists(filePath) {
   }
 }
 
-function detectPackageManager(cwd, packageJson) {
+async function detectPackageManager(cwd, packageJson) {
   const declared = typeof packageJson?.packageManager === 'string'
     ? packageJson.packageManager.split('@')[0]
     : null;
@@ -104,8 +104,10 @@ function detectPackageManager(cwd, packageJson) {
     ['bun.lockb', 'bun'],
   ];
 
-  // The async lockfile inspection is performed by readProject's caller below.
-  return packageJson ? 'npm (default; not declared)' : 'Not detected';
+  for (const [filename, manager] of lockfiles) {
+    if (await fileExists(path.join(cwd, filename))) return manager;
+  }
+  return packageJson ? 'npm (default; no lockfile found)' : 'Not detected';
 }
 
 async function inspectGit(cwd) {
