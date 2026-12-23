@@ -5,6 +5,10 @@
 export default {
   baseBranch: 'main',
   packageManager: 'auto',
+  verify: {
+    parallel: true,
+    timeout: 120_000,
+  },
   checks: [
     // { name: 'Tests', command: 'npm test' },
     // { name: 'Build', command: 'npm run build' },

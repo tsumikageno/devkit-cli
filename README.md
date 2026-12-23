@@ -12,22 +12,47 @@ A lightweight, portable command-line toolkit for everyday development workflows.
 - **Safe by default.** Inspect changes, protect uncommitted work, and ask before consequential GitHub actions.
 - **Portable.** Install once and use across projects.
 
-## Planned commands
+## Commands
 
-| Command | Purpose |
-| --- | --- |
-| `devkit init` | Add an editable DevKit configuration to a project |
-| `devkit verify` | Run configured local quality checks |
-| `devkit start` | Synchronize the base branch and create a feature branch |
-| `devkit commit` | Suggest and confirm a conventional commit message |
-| `devkit pr` | Push a feature branch and open a pull request |
-| `devkit sync` | Safely update the local base branch after a merge |
+| Command | Status | Purpose |
+| --- | --- | --- |
+| `devkit init` | Planned | Add an editable DevKit configuration to a project |
+| `devkit verify` | Available | Run configured local quality checks |
+| `devkit start` | Planned | Synchronize the base branch and create a feature branch |
+| `devkit commit` | Planned | Suggest and confirm a conventional commit message |
+| `devkit pr` | Planned | Push a feature branch and open a pull request |
+| `devkit sync` | Planned | Safely update the local base branch after a merge |
 
-The command list is a roadmap, not a claim that these commands are implemented yet.
+## Local verification
+
+Create a `devkit.config.mjs` file in your project root. Start from the example at [templates/devkit.config.example.mjs](templates/devkit.config.example.mjs).
+
+```js
+export default {
+  verify: {
+    parallel: true,
+    timeout: 120_000,
+  },
+  checks: [
+    { name: 'Tests', command: 'npm test' },
+    { name: 'Build', command: 'npm run build' },
+  ],
+};
+```
+
+Then run:
+
+```sh
+devkit verify
+devkit verify --sequential
+devkit verify --json
+```
+
+Checks run locally on your machine. They do not consume GitHub Actions minutes or require GitHub authentication. Commands use your current project directory and environment. The default timeout is two minutes per check; configure `verify.timeout` or an individual check's `timeout` to change it.
 
 ## Design goals
 
-- Node.js-first, with no mandatory runtime framework.
+- Node.js-first, with no mandatory runtime dependencies.
 - Support common package managers and project types through configuration.
 - Use Git for version control and GitHub CLI (`gh`) for optional GitHub operations.
 - Never push directly to the protected/default branch as part of the normal workflow.
@@ -35,10 +60,16 @@ The command list is a roadmap, not a claim that these commands are implemented y
 - Never discard or silently overwrite a user's work.
 - Keep AI integrations separate from the core command set.
 
+## Development
+
+- Node.js 20+
+- `npm test` runs the built-in Node test suite.
+- `npm run check` performs JavaScript syntax checks.
+
 ## Status
 
-Early development. The initial implementation and configuration format are still being designed.
+Early development. Local verification is the first implemented workflow; Git automation and GitHub integrations will follow.
 
 ## License
 
-MIT. See [LICENSE](LICENSE) once added.
+MIT. See [LICENSE](LICENSE).

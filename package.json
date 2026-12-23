@@ -15,7 +15,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "check": "node --check bin/devkit.js && node --check src/cli.js",
+    "check": "node --check bin/devkit.js && node --check src/cli.js && node --check src/commands/verify.js && node --check src/lib/config.js",
     "test": "node --test"
   },
   "license": "MIT",
