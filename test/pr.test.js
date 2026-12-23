@@ -74,7 +74,7 @@ test('prepares a templated PR and asks before pushing when GitHub CLI is unavail
     assert.match(output.join(''), /PULL REQUEST DESCRIPTION PREVIEW/);
     assert.match(output.join(''), /feat: add sample feature/);
     assert.match(output.join(''), /Branch pushed successfully/);
-    assert.match(output.join(''), /create the PR manually/i);
+    assert.match(output.join(''), /create the PR using the prepared title and description/i);
     assert.deepEqual(errors, []);
 
     const pushed = await execFileAsync('git', ['--git-dir', remote, 'rev-parse', 'refs/heads/feat/sample-change']);
