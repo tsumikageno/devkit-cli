@@ -1,3 +1,4 @@
+import { runInit } from './commands/init.js';
 import { runVerify } from './commands/verify.js';
 
 const VERSION = '0.1.0';
@@ -25,6 +26,14 @@ function printHelp() {
   console.log('AI is optional; core functionality is designed to work without it.');
 }
 
+function printInitHelp() {
+  console.log('Usage: devkit init [--dry-run]');
+  console.log('');
+  console.log('Create devkit.config.mjs in the current project directory.');
+  console.log('Common package scripts are detected when the package manager is clear.');
+  console.log('  --dry-run  Preview the generated config without writing a file');
+}
+
 function printVerifyHelp() {
   console.log('Usage: devkit verify [--json] [--sequential]');
   console.log('');
@@ -44,6 +53,27 @@ export async function runCli(args = []) {
   if (command === 'version' || command === '--version' || command === '-v') {
     console.log(`devkit ${VERSION}`);
     return 0;
+  }
+
+  if (command === 'init') {
+    if (options.includes('--help') || options.includes('-h')) {
+      printInitHelp();
+      return 0;
+    }
+
+    const unknownOptions = options.filter((option) => option !== '--dry-run');
+    if (unknownOptions.length) {
+      console.error(`Unknown init option(s): ${unknownOptions.join(', ')}`);
+      printInitHelp();
+      return 2;
+    }
+
+    try {
+      return await runInit({ dryRun: options.includes('--dry-run') });
+    } catch (error) {
+      console.error(`devkit init: ${error.message}`);
+      return 1;
+    }
   }
 
   if (command === 'verify') {
