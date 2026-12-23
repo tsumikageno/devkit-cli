@@ -99,3 +99,15 @@ For scripts and other tools, use the non-interactive JSON report:
 ```sh
 devkit start --json
 ```
+
+## Synchronize after a merge
+
+After your pull request has been merged, you can update your local base branch with:
+
+```sh
+devkit sync
+```
+
+Run it from your task branch or from the base branch. DevKit checks that your working tree is clean, fetches `origin`, and switches to the configured base branch (usually `main`). It uses a fast-forward-only update, which means Git will stop rather than create a merge commit or discard local commits if the histories have diverged.
+
+Your task branch is kept. DevKit does not delete branches, stash or reset changes, or push to GitHub. If the update cannot be completed safely, read the message and resolve the Git history manually before trying again.
