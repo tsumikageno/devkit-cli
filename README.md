@@ -19,7 +19,7 @@ A lightweight, portable command-line toolkit for everyday development workflows.
 | `devkit init` | Available | Create an editable DevKit configuration from the current project |
 | `devkit verify` | Available | Run configured local quality checks |
 | `devkit start` | Available | Show a project briefing, Git status, and optional PR awareness; offer task-branch creation |
-| `devkit commit` | Planned | Suggest and confirm a conventional commit message |
+| `devkit commit` | Available | Review changes, choose files to stage, and create a conventional commit |
 | `devkit pr` | Planned | Push a feature branch and open a pull request |
 | `devkit sync` | Planned | Safely update the local base branch after a merge |
 
@@ -62,6 +62,18 @@ Use `--json` for a machine-readable, non-interactive report:
 ```sh
 devkit start --json
 ```
+
+## Guided commits
+
+Run this after making changes:
+
+```sh
+devkit commit
+```
+
+DevKit displays the current branch and changed files, then lets you stage all changes, select specific paths, or use changes that are already staged. It offers conventional commit types (`feat`, `fix`, `chore`, `docs`, `refactor`, `test`, `perf`, `style`, `revert`, or a custom type), suggests a scope from configured path mappings when possible, and previews the final message.
+
+The command asks for explicit confirmation before committing. Cancelling after staging leaves those changes staged; it does not discard them. Unstaged changes remain in the working tree. It does not push or create a pull request. The command currently requires an interactive terminal.
 
 ## Local verification
 
@@ -108,7 +120,7 @@ Checks run locally on your machine. They do not consume GitHub Actions minutes o
 
 ## Status
 
-Early development. Project initialization, local verification, and the read-only project briefing are available. More guided Git workflows will follow.
+Early development. Project initialization, local verification, project briefing, and guided commits are available. More guided Git workflows will follow.
 
 ## License
 
