@@ -76,6 +76,20 @@ Depending on the project, some of these responsibilities may be easier to mainta
 
 These filenames are examples, not universal rules. A feature-oriented structure may be more appropriate than putting every shared item into global folders. Small projects should not be forced into abstractions they do not need, and splitting a file into many smaller files does not automatically make the project maintainable.
 
+When a project does not yet use a CMS or database, local TypeScript or JSON files can provide a clear home for content and structured data. This applies whether the data is temporary mock content during development or the project's current source of truth.
+
+For example:
+
+- `channels.ts` or `channels.json` can hold channel records.
+- `categories.ts` can define category metadata.
+- `copy.ts` can hold interface labels and messages.
+- `constants.ts` can hold stable identifiers and shared values.
+
+The resolver should help developers distinguish mock data from production content and identify which file is authoritative. It should not assume that local files are merely temporary or that every project needs a database immediately.
+
+If the project later adopts a CMS, database, or API, keeping content separate from presentation can make that transition easier: the UI can consume data through a service or data-access layer rather than having content embedded throughout components. The resolver should explain that possible migration path without prematurely introducing backend architecture.
+
+
 Before recommending a refactor, the resolver should:
 
 1. Explain what the large file currently does.
