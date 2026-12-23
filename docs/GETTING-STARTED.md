@@ -4,7 +4,7 @@ This guide is for people who are new to DevKit, new to command-line tools, or re
 
 ## What is DevKit?
 
-DevKit is a command-line toolkit for repeatable development workflows. Its first available workflow is local verification: running the checks you configure for a project and reporting which ones pass or fail.
+DevKit is a command-line toolkit for repeatable development workflows. Its first available workflows are project initialization and local verification. Initialization creates an editable configuration; verification runs the checks you configure and reports which ones pass or fail.
 
 It does not write your application for you. It helps you check and manage the work you do, whether that work came from you, a teammate, or an AI coding tool.
 
@@ -18,12 +18,30 @@ For the current CLI:
 
 You do not need an AI API key, GitHub authentication, or a paid service to run local verification.
 
-## Try the current verification command
+## Initialize your project
 
 1. Open your project folder in your terminal.
-2. Create a `devkit.config.mjs` file in the project root.
-3. Add the checks your project already uses.
-4. Run `devkit verify`.
+2. Preview the configuration if you want to see what DevKit would create:
+
+   ```sh
+   devkit init --dry-run
+   ```
+
+3. Create the configuration:
+
+   ```sh
+   devkit init
+   ```
+
+DevKit creates `devkit.config.mjs` in the current folder. In Node.js projects, it looks for a declared package manager or a single lockfile and recognizes common scripts such as `test`, `typecheck`, `lint`, and `build`. It does not install packages, change `package.json`, or overwrite an existing DevKit config.
+
+If the project has no recognizable scripts, that's okay. The generated config is editable, and you can add the commands your project already uses. If more than one package-manager lockfile is present, DevKit avoids guessing and leaves the checks empty.
+
+Review the generated commands before running them. Initialization is a starting point, not a claim that every detected script is the right check for your project.
+
+## Run local verification
+
+After reviewing `devkit.config.mjs`, run `devkit verify` to execute the configured checks.
 
 For example:
 

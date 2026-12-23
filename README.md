@@ -16,7 +16,7 @@ A lightweight, portable command-line toolkit for everyday development workflows.
 
 | Command | Status | Purpose |
 | --- | --- | --- |
-| `devkit init` | Planned | Add an editable DevKit configuration to a project |
+| `devkit init` | Available | Create an editable DevKit configuration from the current project |
 | `devkit verify` | Available | Run configured local quality checks |
 | `devkit start` | Planned | Synchronize the base branch and create a feature branch |
 | `devkit commit` | Planned | Suggest and confirm a conventional commit message |
@@ -27,9 +27,27 @@ A lightweight, portable command-line toolkit for everyday development workflows.
 
 The [DevKit Handbook](docs/README.md) explains the project's philosophy, getting started, safety, independence, and practical troubleshooting. It is Markdown-first and readable directly on GitHub.
 
+## Initialize a project
+
+Run this from the root of an existing project:
+
+```sh
+devkit init
+```
+
+DevKit creates an editable `devkit.config.mjs` without changing your application files or package manifest. For Node.js projects, it detects the package manager from the `packageManager` field or a single lockfile, then adds checks for common scripts it finds (`test`, `typecheck`, `lint`, and `build`). If the package manager is unclear or no common scripts exist, it creates a minimal config for you to edit. Review generated commands before relying on them.
+
+Preview the config without writing it:
+
+```sh
+devkit init --dry-run
+```
+
+If `devkit.config.mjs` already exists, init leaves it untouched. It never overwrites your settings.
+
 ## Local verification
 
-Create a `devkit.config.mjs` file in your project root. Start from the example at [templates/devkit.config.example.mjs](templates/devkit.config.example.mjs).
+You can also create a config manually from [templates/devkit.config.example.mjs](templates/devkit.config.example.mjs).
 
 ```js
 export default {
@@ -72,7 +90,7 @@ Checks run locally on your machine. They do not consume GitHub Actions minutes o
 
 ## Status
 
-Early development. Local verification is the first implemented workflow; Git automation and GitHub integrations will follow.
+Early development. Project initialization and local verification are available; Git automation and GitHub integrations will follow.
 
 ## License
 
