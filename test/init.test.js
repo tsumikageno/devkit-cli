@@ -121,3 +121,18 @@ test('reports malformed package.json instead of guessing project scripts', async
     await assert.rejects(fs.access(path.join(cwd, 'devkit.config.mjs')), { code: 'ENOENT' });
   });
 });
+
+test('does not assume npm when package.json declares an unsupported package manager', async () => {
+  await withProject(async ({ cwd, stdout }) => {
+    await fs.writeFile(path.join(cwd, 'package.json'), JSON.stringify({
+      packageManager: 'deno@2.0.0',
+      scripts: { test: 'deno test' },
+    }));
+
+    await runInit({ cwd, stdout });
+    const config = await fs.readFile(path.join(cwd, 'devkit.config.mjs'), 'utf8');
+
+    assert.match(config, /packageManager: "auto"/);
+    assert.doesNotMatch(config, /npm run test/);
+  });
+});
