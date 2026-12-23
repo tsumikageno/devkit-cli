@@ -21,7 +21,7 @@ A lightweight, portable command-line toolkit for everyday development workflows.
 | `devkit start` | Available | Show a project briefing, Git status, and optional PR awareness; offer task-branch creation |
 | `devkit commit` | Available | Review changes, choose files to stage, and create a conventional commit |
 | `devkit pr` | Available | Inspect a branch, prepare a templated PR, and submit it after confirmation |
-| `devkit sync` | Planned | Safely update the local base branch after a merge |
+| `devkit sync` | Available | Fetch origin and safely fast-forward the local base branch |
 
 ## Documentation
 
@@ -93,6 +93,18 @@ Without GitHub CLI or authentication, the local workflow still prepares the titl
 
 DevKit never pushes without confirmation, never creates a PR without confirmation, and never merges a PR. The command currently requires an interactive terminal.
 
+## Safe branch synchronization
+
+Run this after a task branch has been merged:
+
+```sh
+devkit sync
+```
+
+DevKit checks that the working tree is clean, fetches `origin`, and switches to the configured base branch (default `main`). It updates that branch with `git pull --ff-only`, so it will not create a merge commit or overwrite divergent local history. If the local base branch does not exist, DevKit creates it to track `origin/<base>`.
+
+Your task branch is kept. DevKit does not delete branches, reset commits, stash changes, or push anything. If a fast-forward is not possible, it stops and explains that the branch history needs manual attention. GitHub CLI is not required.
+
 ## Local verification
 
 You can also create a config manually from [templates/devkit.config.example.mjs](templates/devkit.config.example.mjs).
@@ -138,7 +150,7 @@ Checks run locally on your machine. They do not consume GitHub Actions minutes o
 
 ## Status
 
-Early development. Project initialization, local verification, project briefing, guided commits, and guided pull requests are available. Safe branch synchronization is planned.
+Early development. Project initialization, local verification, project briefing, guided commits, guided pull requests, and safe branch synchronization are available.
 
 ## License
 
